@@ -2780,6 +2780,23 @@ exports.test_data = {
           '    l;'
         ]
       }, {
+        comment: 'ternary in the value of an object property',
+        input: inputlib.operator_position.object_property_ternary,
+        output: [
+          'var a = {',
+          '    b: c ?',
+          '        d :',
+          '        e(),',
+          '    f: g ?',
+          '        h :',
+          '        "i",',
+          '    j: k ?',
+          '        1 :',
+          '        -1,',
+          '    l: m ? n : o',
+          '};'
+        ]
+      }, {
         comment: 'catch-all, includes brackets and other various code',
         input: inputlib.operator_position.catch_all,
         output: [
@@ -2854,6 +2871,23 @@ exports.test_data = {
           '    : h;',
           'var i = j ? k',
           '    : l;'
+        ]
+      }, {
+        comment: 'ternary in the value of an object property',
+        input: inputlib.operator_position.object_property_ternary,
+        output: [
+          'var a = {',
+          '    b: c',
+          '        ? d',
+          '        : e(),',
+          '    f: g',
+          '        ? h',
+          '        : "i",',
+          '    j: k',
+          '        ? 1',
+          '        : -1,',
+          '    l: m ? n : o',
+          '};'
         ]
       }, {
         comment: 'catch-all, includes brackets and other various code',
@@ -2933,6 +2967,9 @@ exports.test_data = {
           'var i = j ? k :',
           '    l;'
         ]
+      }, {
+        comment: 'ternary in the value of an object property',
+        unchanged: inputlib.operator_position.object_property_ternary
       }, {
         comment: 'catch-all, includes brackets and other various code',
         unchanged: inputlib.operator_position.catch_all

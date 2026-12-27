@@ -61,6 +61,20 @@ var operator_position = {
     'var i = j ? k :',
     'l;'
   ],
+  object_property_ternary: [
+    'var a = {',
+    '    b: c',
+    '        ? d',
+    '        : e(),',
+    '    f: g ?',
+    '        h :',
+    '        "i",',
+    '    j: k',
+    '        ? 1',
+    '        : -1,',
+    '    l: m ? n : o',
+    '};'
+  ],
   catch_all: [
     'var d = 1;',
     'if (a === b',

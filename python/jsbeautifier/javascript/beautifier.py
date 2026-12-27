@@ -499,7 +499,11 @@ class Beautifier:
             self._flags.parent.mode == MODE.ObjectLiteral
             and self._flags.mode == MODE.Statement
             and (
-                (self._flags.last_token.text == ":" and self._flags.ternary_depth == 0)
+                (
+                    self._flags.last_token.text == ":"
+                    and self._flags.ternary_depth == 0
+                    and not self._flags.last_token.is_ternary_line_end
+                )
                 or (reserved_array(self._flags.last_token, ["get", "set"]))
             )
         )
@@ -1541,6 +1545,16 @@ class Beautifier:
             isColon = current_token.text == ":"
             isTernaryColon = isColon and in_ternary
             isOtherColon = isColon and not in_ternary
+
+            # Remember that a line break follows the colon of a ternary, so
+            # that it is kept in the value of an object property too
+            # (see start_of_object_property).
+            current_token.is_ternary_line_end = (
+                isTernaryColon
+                and self._tokens.peek().newlines > 0
+                and self._options.operator_position
+                in OPERATOR_POSITION_BEFORE_OR_PRESERVE
+            )
 
             if self._options.operator_position == OPERATOR_POSITION["before_newline"]:
                 # if the current token is : and it's not a ternary statement

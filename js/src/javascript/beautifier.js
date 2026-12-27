@@ -541,7 +541,8 @@ Beautifier.prototype.restore_mode = function() {
 
 Beautifier.prototype.start_of_object_property = function() {
   return this._flags.parent.mode === MODE.ObjectLiteral && this._flags.mode === MODE.Statement && (
-    (this._flags.last_token.text === ':' && this._flags.ternary_depth === 0) || (reserved_array(this._flags.last_token, ['get', 'set'])));
+    (this._flags.last_token.text === ':' && this._flags.ternary_depth === 0 && !this._flags.last_token.is_ternary_line_end) ||
+    (reserved_array(this._flags.last_token, ['get', 'set'])));
 };
 
 Beautifier.prototype.start_of_statement = function(current_token) {
@@ -1340,6 +1341,11 @@ Beautifier.prototype.handle_operator = function(current_token) {
     var isColon = current_token.text === ':';
     var isTernaryColon = (isColon && in_ternary);
     var isOtherColon = (isColon && !in_ternary);
+
+    // Remember that a line break follows the colon of a ternary, so that it is kept
+    // in the value of an object property too (see start_of_object_property).
+    current_token.is_ternary_line_end = isTernaryColon && this._tokens.peek().newlines > 0 &&
+      in_array(this._options.operator_position, OPERATOR_POSITION_BEFORE_OR_PRESERVE);
 
     switch (this._options.operator_position) {
       case OPERATOR_POSITION.before_newline:
